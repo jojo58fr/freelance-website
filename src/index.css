@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Autobus Bold';
+  src: url('./assets/fonts/Autobus-Bold.ttf') format('truetype');
+}
+
+:root {
+  color-scheme: light;
+  --color-bg: #FFFFFF;
+  --color-text: #00131A;
+  --color-subtext: #565F63;
+  --color-accent: #009ACD;
+  --color-surface: #F2F4FF;
+  --color-highlight-surface: #FFF275;
+  --color-border: #001319;
+  --color-social: #00131A;
+  --color-social-hover-bg: #00131A;
+  --color-social-hover-text: #FFFFFF;
+  --color-nav-hover-bg: rgba(0, 0, 0, 0.10);
+  --color-switch-bg: #D7E6EC;
+  --color-switch-thumb: #FFFFFF;
+  --color-map-filter: none;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0D0D0D;
+  --color-text: #FFFFFF;
+  --color-subtext: #A1A1AA;
+  --color-accent: #009ACD;
+  --color-surface: #1A1A1A;
+  --color-highlight-surface: #00D2FF;
+  --color-border: #2A2A2A;
+  --color-social: #FFFFFF;
+  --color-social-hover-bg: #FFFFFF;
+  --color-social-hover-text: #0D0D0D;
+  --color-nav-hover-bg: rgba(255, 255, 255, 0.08);
+  --color-switch-bg: #009ACD;
+  --color-switch-thumb: #0D0D0D;
+  --color-map-filter: brightness(0.7) invert(1) contrast(1.05) hue-rotate(180deg) saturate(0.35);
+}
+
+* {
+  font-family: 'Roboto', sans-serif;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.25s ease-in, color 0.25s ease-in;
+}

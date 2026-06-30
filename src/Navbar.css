@@ -1,0 +1,123 @@
+.navbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 0;
+
+  margin-top: 1.2rem;
+}
+
+.nav-container {
+  width: 100%;
+  padding: 0 5rem;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+
+  gap: 18px;
+}
+
+.nav-link-wrapper {
+  display: flex;
+  align-items: center;
+
+  
+  border-radius: 7px;
+}
+
+.nav-link-wrapper:hover {
+    background: var(--color-nav-hover-bg);
+}
+
+.nav-link {
+    color: var(--color-subtext);
+
+    text-align: center;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    font-family: "Autobus Bold";
+    font-size: 2rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+
+    text-decoration: none;
+    
+    transition: all 0.25s ease-in;
+}
+
+.nav-link:hover {
+    color: var(--color-text);
+}
+
+.nav-link.active {
+    color: var(--color-accent);
+}
+
+/* Drop shadow effect from Figma */
+.nav-link {
+  text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  border-radius: 0;
+  padding: 8px 12px;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 0.25s ease-in, border-color 0.25s ease-in, color 0.25s ease-in;
+}
+
+.theme-toggle-track {
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--color-switch-bg);
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.25s ease-in;
+}
+
+.theme-toggle-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-switch-thumb);
+  transform: translateX(0);
+  transition: transform 0.25s ease-in, background-color 0.25s ease-in;
+}
+
+[data-theme='dark'] .theme-toggle-thumb {
+  transform: translateX(20px);
+}
+
+.theme-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle-icon {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  transition: color 0.25s ease-in;
+}
+
+  
