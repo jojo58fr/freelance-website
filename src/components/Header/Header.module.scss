@@ -1,0 +1,309 @@
+@use "../../styles/mixins" as *;
+
+.header {
+  color: var(--color-text);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 3.75rem;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.profileImage {
+  display: block;
+  width: 11rem;
+  height: 11rem;
+  object-fit: cover;
+  border-radius: 2rem;
+}
+
+.infoGroup {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  gap: 10px;
+  color: var(--color-text);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: normal;
+  text-align: center;
+  text-transform: uppercase;
+  transition:
+    color 0.25s ease-in,
+    background-color 0.25s ease-in,
+    border-color 0.25s ease-in;
+}
+
+.locationInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition:
+    color 0.25s ease-in,
+    background-color 0.25s ease-in,
+    border-color 0.25s ease-in;
+}
+
+.weather {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition:
+    color 0.25s ease-in,
+    background-color 0.25s ease-in,
+    border-color 0.25s ease-in;
+}
+
+.weatherIcon {
+  display: inline-flex;
+  align-items: center;
+
+  img {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+  }
+}
+
+.temperature {
+  color: var(--color-text);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 28px;
+}
+
+.statusIndicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: rgb(2, 138, 15);
+
+  &::after {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-bottom: 14px;
+    content: "";
+    border-radius: 6.25rem;
+    background-color: rgb(2, 138, 15);
+    animation: onlinePing 2.5s ease-in-out infinite;
+  }
+}
+
+.heroTitle {
+  @include revealTitle;
+  margin: 0;
+  padding: 0 5rem;
+  color: var(--color-text);
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.highlight {
+  color: var(--color-accent);
+}
+
+.waveEmoji {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: waveAnimation 2.5s infinite;
+}
+
+.heroJob {
+  @include revealTitle;
+  margin: 1rem 0;
+  padding: 0 5rem;
+  color: var(--color-text);
+  font-family: "Autobus Bold";
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: normal;
+  transition:
+    color 0.25s ease-in,
+    background-color 0.25s ease-in,
+    border-color 0.25s ease-in;
+}
+
+@keyframes onlinePing {
+  0% {
+    opacity: 1;
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes waveAnimation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  10% {
+    transform: rotate(14deg);
+  }
+
+  20% {
+    transform: rotate(-8deg);
+  }
+
+  30% {
+    transform: rotate(14deg);
+  }
+
+  40% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
+
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@include tablet {
+  .content {
+    padding: 0 3rem;
+  }
+
+  .profileImage {
+    width: 9.5rem;
+    height: 9.5rem;
+  }
+
+  .infoGroup {
+    font-size: 1.25rem;
+  }
+
+  .heroTitle {
+    padding: 0 3rem;
+    font-size: 3rem;
+  }
+
+  .heroJob {
+    padding: 0 3rem;
+    font-size: 4.5rem;
+  }
+}
+
+@include mobile {
+  .container {
+    gap: 1.5rem;
+  }
+
+  .content {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 1rem;
+  }
+
+  .profileImage {
+    width: min(11.5rem, 52vw);
+    height: min(11.5rem, 52vw);
+    margin-inline: auto;
+    border-radius: 2.25rem;
+  }
+
+  .infoGroup {
+    width: 100%;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+  }
+
+  .locationInfo {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+
+  .weather {
+    gap: 0.4rem;
+  }
+
+  .weatherIcon {
+    img {
+      width: 2.1rem;
+      height: 2.1rem;
+    }
+  }
+
+  .temperature {
+    font-size: 1rem;
+  }
+
+  .status {
+    justify-content: center;
+    gap: 0.875rem;
+    height: auto;
+
+    span {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+  }
+
+  .statusIndicator,
+  .statusIndicator::after {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .heroTitle {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0 1rem;
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  .heroJob {
+    margin-top: 0;
+    margin-bottom: 2rem;
+    padding: 0 1rem;
+    font-size: 2.75rem;
+    line-height: 1.05;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waveEmoji {
+    animation: none;
+  }
+
+  .statusIndicator::after {
+    animation: none;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,238 @@
+@use "../../styles/mixins" as *;
+
+.navbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.2rem;
+  padding: 1rem 0;
+}
+
+.container {
+  width: 100%;
+  padding: 0 5rem;
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.brand {
+  display: none;
+  color: var(--color-text);
+  font-family: "Autobus Bold";
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.menuToggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.38rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.menuToggleLine {
+  display: block;
+  width: 2rem;
+  height: 0.18rem;
+  border-radius: 999px;
+  background: currentColor;
+  transition:
+    transform 0.25s ease-in,
+    opacity 0.25s ease-in,
+    width 0.25s ease-in;
+
+  &:nth-child(2) {
+    width: 1.5rem;
+  }
+
+  &:nth-child(3) {
+    width: 1.75rem;
+  }
+}
+
+.menuToggleOpen {
+  .menuToggleLine:nth-child(1) {
+    width: 2rem;
+    transform: translateY(0.56rem) rotate(45deg);
+  }
+
+  .menuToggleLine:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menuToggleLine:nth-child(3) {
+    width: 2rem;
+    transform: translateY(-0.56rem) rotate(-45deg);
+  }
+}
+
+.linkWrapper {
+  display: flex;
+  align-items: center;
+  border-radius: 7px;
+
+  &:hover {
+    background: var(--color-nav-hover-bg);
+  }
+}
+
+.link {
+  color: var(--color-subtext);
+  font-family: "Autobus Bold";
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: normal;
+  text-decoration: none;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  text-transform: uppercase;
+  transition: color 0.25s ease-in;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}
+
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: color 0.25s ease-in;
+}
+
+.themeTrack {
+  display: inline-flex;
+  align-items: center;
+  width: 48px;
+  height: 28px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--color-switch-bg);
+  transition: background-color 0.25s ease-in;
+}
+
+.themeThumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-switch-thumb);
+  transform: translateX(0);
+  transition:
+    transform 0.25s ease-in,
+    background-color 0.25s ease-in;
+
+  [data-theme="dark"] & {
+    transform: translateX(20px);
+  }
+}
+
+.themeLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+
+.themeIcon {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  transition: color 0.25s ease-in;
+}
+
+@include navCollapse {
+  .navbar {
+    padding: 0.75rem 0 0;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-content: stretch;
+    gap: 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-bg);
+  }
+
+  .actionsOpen {
+    row-gap: 1.25rem;
+
+    .links {
+      display: flex;
+      grid-column: 1 / -1;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+      padding-top: 0.25rem;
+    }
+
+    .linkWrapper {
+      width: 100%;
+      border-radius: 0.75rem;
+    }
+
+    .link {
+      display: block;
+      width: 100%;
+      padding: 0.55rem 0;
+      font-size: 1.5rem;
+      text-shadow: none;
+    }
+
+    .themeToggle {
+      display: inline-flex;
+      grid-column: 1 / -1;
+      justify-self: center;
+      padding-left: 0;
+    }
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    font-size: clamp(2rem, 5vw, 2.6rem);
+  }
+
+  .menuToggle {
+    display: inline-flex;
+    justify-self: end;
+  }
+
+  .links,
+  .themeToggle {
+    display: none;
+  }
+}

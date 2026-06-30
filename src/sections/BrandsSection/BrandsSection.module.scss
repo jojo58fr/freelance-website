@@ -1,0 +1,92 @@
+@use "../../styles/mixins" as *;
+
+.section {
+  @include mobile {
+    padding-inline: 1rem;
+  }
+}
+
+.card {
+  margin: 3rem 5rem 0;
+  padding: 5rem 0;
+  border-radius: 3.125rem;
+  background: var(--color-surface);
+}
+
+.title {
+  @include revealTitle;
+  margin: 0;
+  color: var(--color-subtext);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: normal;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-inline: 2rem;
+}
+
+.brandImage {
+  display: block;
+  width: 100%;
+  max-width: min(100%, 220px);
+  height: auto;
+  object-fit: contain;
+
+  :global([data-theme="dark"]) & {
+    padding: 0.75rem;
+    border-radius: 1rem;
+    background: #fff;
+  }
+}
+
+@include tablet {
+  .card {
+    margin: 3rem 2rem 0;
+    padding: 3.5rem 0;
+  }
+
+  .title {
+    padding-inline: 1.5rem;
+    font-size: 1.25rem;
+  }
+
+  .carousel {
+    gap: 1.5rem;
+    padding-inline: 1.5rem;
+  }
+
+  .brandImage {
+    max-width: 180px;
+  }
+}
+
+@include mobile {
+  .card {
+    margin: 2rem 0 0;
+    padding: 2rem 0;
+    border-radius: 2rem;
+  }
+
+  .title {
+    padding-inline: 1rem;
+    font-size: 1rem;
+  }
+
+  .carousel {
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-inline: 1rem;
+  }
+
+  .brandImage {
+    max-width: min(100%, 200px);
+  }
+}

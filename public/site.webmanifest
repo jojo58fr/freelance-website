@@ -1,0 +1,21 @@
+{
+  "name": "Joachim Miens",
+  "short_name": "Joachim Miens",
+  "description": "Freelance full-stack developer disponible en remote pour missions React, UI/UX et produits web.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#009ACD",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

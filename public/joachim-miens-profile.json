@@ -1,0 +1,49 @@
+{
+  "name": "Joachim Miens",
+  "headline": "Freelance Full-Stack Developer",
+  "roles": [
+    "Freelance Full-Stack Developer",
+    "Full-Stack Engineer",
+    "React Developer",
+    "UI/UX Designer",
+    "Creative Technologist",
+    "Embedded Software Developer"
+  ],
+  "location": {
+    "city": "Nevers",
+    "country": "France",
+    "remote": true
+  },
+  "contact": {
+    "email": "contact@joachim-miens.com",
+    "website": "https://joachim-miens.com/"
+  },
+  "skills": [
+    "React",
+    "JavaScript",
+    "TypeScript",
+    "UI/UX Design",
+    "Design Systems",
+    "API Integration",
+    "Responsive Web Design",
+    "Product Discovery",
+    "Prototyping",
+    "Motion Design",
+    "Embedded Systems",
+    "Streaming Tools"
+  ],
+  "availability": [
+    "Freelance remote",
+    "Long-term contract",
+    "Product design support",
+    "Full-remote opportunity"
+  ],
+  "keywords": [
+    "freelance full-stack developer",
+    "react developer remote",
+    "remote software engineer france",
+    "creative technologist",
+    "ui ux designer freelance"
+  ],
+  "summary": "Freelance full-stack developer based in Nevers, France, available for remote missions and full-remote roles across product design, web development, embedded systems and creative digital experiences."
+}

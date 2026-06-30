@@ -1,0 +1,106 @@
+@use "../../styles/mixins" as *;
+
+.container {
+  width: 100%;
+}
+
+.links {
+  display: flex;
+  gap: 10px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 0.5rem;
+  color: var(--color-social);
+  text-decoration: none;
+  text-align: center;
+  transition:
+    color 0.25s ease-in,
+    background-color 0.25s ease-in;
+
+  &:hover {
+    background: var(--color-social-hover-bg);
+
+    .label,
+    .icon {
+      color: var(--color-social-hover-text);
+    }
+  }
+}
+
+.label {
+  color: var(--color-social);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: normal;
+  transition: color 0.25s ease-in;
+}
+
+.icon {
+  width: 23px;
+  height: 21.875px;
+  min-width: 23px;
+  color: var(--color-social);
+  transition: color 0.25s ease-in;
+}
+
+.header {
+  padding: 0 5rem;
+}
+
+.contact {
+  .links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@include navCollapse {
+  .header {
+    padding: 0 3rem;
+  }
+
+  .links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .link {
+    width: 100%;
+    min-width: 0;
+    padding: 0.75rem;
+  }
+
+  .label {
+    font-size: 1rem;
+  }
+}
+
+@include mobile {
+  .header {
+    padding: 0 1rem;
+  }
+
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact {
+    .links {
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .link {
+      width: calc(50% - 0.375rem);
+      min-width: 8.5rem;
+    }
+  }
+}

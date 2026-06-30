@@ -1,0 +1,336 @@
+@use "../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+}
+
+.heroTitle {
+  @include revealTitle;
+  margin: 0;
+  padding: 3rem 8rem 10rem 5rem;
+  color: var(--color-text);
+  font-family: "Autobus Bold";
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.highlight {
+  color: var(--color-accent);
+}
+
+.lamp {
+  position: absolute;
+  top: -75px;
+  right: -130px;
+  z-index: 0;
+  width: 20rem;
+  height: 20rem;
+  object-fit: contain;
+  transform: translate3d(
+      calc(var(--parallax-x) * 18px),
+      calc(var(--parallax-y) * -14px),
+      0
+    )
+    rotate(-26.722deg);
+  transition: transform 180ms ease-out;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 24px;
+  padding: 0 32px;
+}
+
+.card {
+  overflow: hidden;
+  height: 362px;
+  border-radius: 3.125rem;
+  background-color: #444;
+  color: #fff;
+}
+
+.cardTitle {
+  @include revealTitle;
+  margin: 0;
+  padding: 0 1.5rem;
+}
+
+.softwareDevelopment {
+  grid-column: 1;
+  grid-row: 1;
+  background: #222;
+}
+
+.design {
+  grid-column: 2;
+  grid-row: 1;
+  background: #a61c3c;
+}
+
+.development {
+  grid-column: 3;
+  grid-row: 1;
+  background: #ff8c42;
+}
+
+.video {
+  grid-column: 1;
+  grid-row: 2;
+  background: #ef6351;
+}
+
+.streaming {
+  grid-column: 2;
+  grid-row: 2;
+  background: #0b3954;
+}
+
+.gaming {
+  grid-column: 3;
+  grid-row: 2;
+  background: #f38375;
+}
+
+.startingames {
+  position: relative;
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  height: auto;
+  padding: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.startingamesTitle {
+  @include revealTitle;
+  margin: 0;
+  padding: 0 1.5rem;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.startingamesSubtitle {
+  margin: 0;
+  padding: 0 1rem;
+  color: var(--color-subtext);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.startingamesLogo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(78%, 18rem);
+  margin: auto;
+}
+
+.startingamesImage {
+  position: absolute;
+  bottom: -6rem;
+  width: 100%;
+}
+
+.contactShowcase {
+  position: relative;
+  grid-column: 1 / span 3;
+  grid-row: 3;
+  padding: 0;
+  background: var(--color-highlight-surface);
+}
+
+.contactImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contactShape {
+  position: absolute;
+  bottom: -25%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--color-highlight-surface);
+}
+
+.map {
+  grid-column: 4;
+  grid-row: 3;
+  padding: 0;
+}
+
+@media (min-width: 1280px) {
+  .grid {
+    padding-inline: 5rem;
+  }
+}
+
+@include tablet {
+  .heroTitle {
+    padding: 2.5rem 5.8rem 6rem 3rem;
+    font-size: 3.75rem;
+  }
+
+  .lamp {
+    top: 0;
+    right: -125px;
+    width: 18rem;
+    height: 18rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    padding-inline: 1.5rem;
+  }
+
+  .card {
+    height: auto;
+    min-height: 280px;
+  }
+
+  .softwareDevelopment {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .design {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .development {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .video {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .streaming {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .gaming {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .startingames {
+    grid-column: 1 / span 2;
+    grid-row: 4;
+    min-height: 420px;
+  }
+
+  .startingamesLogo {
+    width: min(72%, 16rem);
+    margin: 0;
+    padding: 0 1.25rem;
+  }
+
+  .contactShowcase {
+    grid-column: 1 / span 2;
+    grid-row: 5;
+    min-height: 320px;
+  }
+
+  .map {
+    grid-column: 1 / span 2;
+    grid-row: 6;
+    min-height: 360px;
+  }
+
+  .startingamesImage {
+    right: 0;
+    width: min(100%, 420px);
+  }
+}
+
+@include mobile {
+  .heroTitle {
+    padding: 2rem 1rem 4rem;
+    font-size: 2.5rem;
+    line-height: 1.05;
+  }
+
+  .lamp {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    padding-inline: 1rem;
+  }
+
+  .softwareDevelopment,
+  .design,
+  .development,
+  .video,
+  .streaming,
+  .gaming,
+  .startingames,
+  .contactShowcase,
+  .map {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .card {
+    min-height: 240px;
+    border-radius: 2rem;
+  }
+
+  .cardTitle {
+    padding: 0 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .startingames {
+    min-height: 360px;
+  }
+
+  .startingamesTitle {
+    padding: 0 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .startingamesSubtitle {
+    padding: 0 1.25rem;
+    font-size: 1.125rem;
+  }
+
+  .startingamesImage {
+    bottom: -3rem;
+    width: min(100%, 320px);
+  }
+
+  .startingamesLogo {
+    width: min(78%, 14rem);
+  }
+
+  .contactShowcase {
+    min-height: 260px;
+  }
+
+  .map {
+    min-height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp {
+    transition: none;
+    transform: rotate(-26.722deg);
+  }
+}

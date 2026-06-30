@@ -1,0 +1,45 @@
+// Breakpoints partagés pour garder des règles cohérentes entre composants.
+@mixin tablet {
+  @media (max-width: 1023px) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: 767px) {
+    @content;
+  }
+}
+
+@mixin navCollapse {
+  @media (max-width: 970px) {
+    @content;
+  }
+}
+
+// Animation d'apparition commune pour les titres pilotés par data attributes.
+@mixin revealTitle {
+  --title-delay: 0ms;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s ease;
+  transition-delay: var(--title-delay);
+  will-change: opacity, transform, filter;
+
+  &[data-visible="true"] {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}

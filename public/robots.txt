@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joachim-miens.com/sitemap.xml

@@ -1,0 +1,36 @@
+.map {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.mapContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.map :global(.leaflet-container) {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.map :global(.leaflet-tile) {
+  filter: var(--color-map-filter);
+}
+
+.map :global(.leaflet-left) {
+  left: 4px !important;
+}
+
+.map :global(.leaflet-top) {
+  top: 11px !important;
+}
+
+:global([data-theme="dark"]) .map :global(.leaflet-popup-content-wrapper),
+:global([data-theme="dark"]) .map :global(.leaflet-popup-tip) {
+  background: var(--color-surface);
+  color: var(--color-text);
+}

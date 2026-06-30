@@ -1,0 +1,76 @@
+export const siteMetadata = {
+  personName: "Joachim Miens",
+  siteUrl: "https://joachim-miens.com",
+  siteTitle: "Joachim Miens | Freelance Full-Stack Developer Remote",
+  siteDescription:
+    "Développeur full-stack freelance à Nevers, disponible en remote pour missions React, UI/UX, produits web, systèmes embarqués et accompagnement produit.",
+  email: "CONTACT@JOACHIM-MIENS.COM",
+  locationLabel: "Nevers, France",
+  region: "Bourgogne-Franche-Comté",
+  countryCode: "FR",
+  latitude: "46.9908",
+  longitude: "3.1569",
+  ogImage: "/og-image.png",
+};
+
+export const recruiterProfile = {
+  title: "Profil freelance et remote pensé pour recruteurs, RH et ATS",
+  summary:
+    "Développeur full-stack freelance, creative technologist et UI/UX designer, je suis disponible pour des missions remote, contrats freelance, renfort produit, accompagnement d'équipe et opportunités full-remote.",
+  atsJobTitles: [
+    "Freelance Full-Stack Developer",
+    "Full-Stack Engineer",
+    "React Developer",
+    "Frontend Developer",
+    "Product Designer",
+    "UI/UX Designer",
+    "Creative Technologist",
+    "Embedded Software Developer",
+  ],
+  coreSkills: [
+    "React",
+    "JavaScript",
+    "TypeScript",
+    "Vite",
+    "UI/UX Design",
+    "Design System",
+    "API Integration",
+    "Responsive Web Design",
+    "Product Discovery",
+    "Prototyping",
+    "Motion Design",
+    "Serious Games",
+    "Streaming Tools",
+    "Embedded Systems",
+  ],
+  collaborationModes: [
+    "Freelance remote",
+    "Mission longue durée",
+    "Renfort produit",
+    "Prototype MVP",
+    "Contrat remote",
+    "CDI remote",
+    "Accompagnement équipe",
+    "Audit UX/UI",
+  ],
+  targetKeywords: [
+    "développeur full stack freelance",
+    "full-stack developer remote",
+    "react developer freelance",
+    "ui ux designer freelance",
+    "creative technologist",
+    "remote software engineer",
+    "frontend developer france",
+    "développeur produit digital",
+  ],
+  atsResources: [
+    {
+      href: "/joachim-miens-resume.txt",
+      label: "CV texte ATS",
+    },
+    {
+      href: "/joachim-miens-profile.json",
+      label: "Profil JSON",
+    },
+  ],
+};
