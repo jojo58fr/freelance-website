@@ -54,9 +54,9 @@ function renderInlineMarkdown(text) {
 
       if (fragment.startsWith("`") && fragment.endsWith("`")) {
         return (
-          <span className={styles.inlineAccent} key={`${fragment}-${index}`}>
+          <code className={styles.inlineCode} key={`${fragment}-${index}`}>
             {fragment.slice(1, -1)}
-          </span>
+          </code>
         );
       }
 

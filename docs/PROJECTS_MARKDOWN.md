@@ -34,7 +34,7 @@ Texte:
 ```md
 ## Contexte
 
-Paragraphe normal avec **gras**, *italique*, un terme mis en avant et [lien](https://example.com).
+Paragraphe normal avec **gras**, *italique*, `code` et [lien](https://example.com).
 ```
 
 Liste:
