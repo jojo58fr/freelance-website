@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">FRVStream</title>
+  <desc id="desc">Couverture éditoriale pour FRVStream, site de streaming multiplateforme dédié à la communauté FRVTubers.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0b1320"/>
+      <stop offset="100%" stop-color="#162844"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#7b5cff"/>
+      <stop offset="100%" stop-color="#2ec5ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <g opacity="0.08" stroke="#ffffff" stroke-width="2">
+    <path d="M100 170H1500"/>
+    <path d="M100 290H1500"/>
+    <path d="M100 410H1500"/>
+    <path d="M100 530H1500"/>
+    <path d="M100 650H1500"/>
+    <path d="M100 770H1500"/>
+    <path d="M300 120V800"/>
+    <path d="M560 120V800"/>
+    <path d="M820 120V800"/>
+    <path d="M1080 120V800"/>
+    <path d="M1340 120V800"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="110" y="100" width="760" height="700" rx="36" fill="#10233a" opacity="0.95"/>
+    <rect x="920" y="120" width="560" height="240" rx="30" fill="#f4f7fc"/>
+    <rect x="920" y="390" width="560" height="180" rx="30" fill="#10233a"/>
+    <rect x="920" y="600" width="560" height="170" rx="30" fill="#10233a"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" fill="#ffffff">
+    <text x="170" y="220" font-size="42" opacity="0.82">React • Vite • Twitch Embed • Calendrier • Stats • Session sync</text>
+    <text x="170" y="315" font-size="100" font-weight="700">FRVStream</text>
+    <text x="170" y="400" font-size="62" font-weight="700">Site de streaming</text>
+    <text x="170" y="475" font-size="34" opacity="0.82">Plateforme multiplateforme pour valoriser la communauté FRVTubers</text>
+  </g>
+
+  <g>
+    <rect x="170" y="560" width="285" height="140" rx="28" fill="url(#accent)"/>
+    <rect x="485" y="560" width="285" height="140" rx="28" fill="#173150"/>
+    <rect x="170" y="724" width="600" height="54" rx="27" fill="#173150"/>
+
+    <text x="206" y="620" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" fill="#0d1522">Multi</text>
+    <text x="206" y="664" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#0d1522">desktop, mobile, usages variés</text>
+
+    <text x="525" y="620" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" fill="#ffffff">Live</text>
+    <text x="525" y="664" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#d7e7ff">streams, vues, stats, agenda</text>
+
+    <text x="204" y="760" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#d7e7ff">Découverte, suivi et mise en avant des créateurs FR &amp; QC</text>
+  </g>
+
+  <g transform="translate(980 165)">
+    <rect x="0" y="0" width="400" height="150" rx="24" fill="#182e4a"/>
+    <rect x="24" y="24" width="352" height="102" rx="18" fill="#243f62"/>
+    <circle cx="70" cy="75" r="26" fill="#ec407a"/>
+    <path d="M60 61l24 14-24 14z" fill="#ffffff"/>
+    <rect x="116" y="56" width="200" height="16" rx="8" fill="#ffffff" opacity="0.9"/>
+    <rect x="116" y="84" width="144" height="12" rx="6" fill="#ffffff" opacity="0.55"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="980" y="425" font-size="28" font-weight="700" fill="#ffffff">Fonctionnalités</text>
+    <text x="980" y="472" font-size="24" fill="#d7e7ff">Vue multistream et profils créateurs</text>
+    <text x="980" y="509" font-size="24" fill="#d7e7ff">Calendrier communautaire et favoris</text>
+    <text x="980" y="546" font-size="24" fill="#d7e7ff">Statistiques et découverte FR / QC</text>
+
+    <text x="980" y="640" font-size="28" font-weight="700" fill="#ffffff">Objectif</text>
+    <text x="980" y="687" font-size="24" fill="#d7e7ff">Afficher la communauté sur un site internet pensé multiplateforme</text>
+    <text x="980" y="724" font-size="24" fill="#d7e7ff">avec une base exploitable et évolutive</text>
+  </g>
+</svg>

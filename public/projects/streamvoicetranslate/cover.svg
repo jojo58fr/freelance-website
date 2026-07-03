@@ -1,0 +1,33 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#0D1118"/>
+  <rect x="54" y="54" width="1492" height="792" rx="34" fill="url(#bg)"/>
+  <rect x="96" y="104" width="700" height="692" rx="28" fill="#0D1522" fill-opacity="0.88" stroke="#6DE0C3" stroke-opacity="0.18"/>
+  <rect x="828" y="104" width="676" height="692" rx="28" fill="#08111B" fill-opacity="0.82" stroke="#9CC8FF" stroke-opacity="0.18"/>
+  <text x="134" y="182" fill="#6DE0C3" font-family="Arial, sans-serif" font-size="28" font-weight="700">PRODUIT PERSONNEL</text>
+  <text x="134" y="286" fill="#F4F8FC" font-family="Arial, sans-serif" font-size="92" font-weight="700">StreamVoice</text>
+  <text x="134" y="378" fill="#9CC8FF" font-family="Arial, sans-serif" font-size="92" font-weight="700">Translate</text>
+  <text x="134" y="454" fill="#B7C5D6" font-family="Arial, sans-serif" font-size="30">Traduction et sous-titrage live en temps réel pour le streaming</text>
+  <text x="134" y="536" fill="#DDE7F1" font-family="Arial, sans-serif" font-size="32" font-weight="700">Stack</text>
+  <text x="134" y="588" fill="#DDE7F1" font-family="Arial, sans-serif" font-size="28">Tauri • React • Rust • Whisper • LLM • OBS</text>
+  <text x="134" y="680" fill="#B7C5D6" font-family="Arial, sans-serif" font-size="26">Overlay local • sortie web/texte • application desktop cross-platform</text>
+  <rect x="874" y="158" width="584" height="148" rx="22" fill="#12202E" stroke="#6DE0C3" stroke-opacity="0.2"/>
+  <text x="916" y="212" fill="#6DE0C3" font-family="Arial, sans-serif" font-size="24" font-weight="700">LIVE PREVIEW</text>
+  <text x="916" y="258" fill="#F3F7FB" font-family="Arial, sans-serif" font-size="30" font-weight="700">Bonjour tout le monde</text>
+  <text x="916" y="292" fill="#9CC8FF" font-family="Arial, sans-serif" font-size="24">Hello everyone</text>
+  <rect x="874" y="340" width="584" height="148" rx="22" fill="#121A27" stroke="#9CC8FF" stroke-opacity="0.2"/>
+  <text x="916" y="394" fill="#9CC8FF" font-family="Arial, sans-serif" font-size="24" font-weight="700">OVERLAY OBS</text>
+  <text x="916" y="440" fill="#F3F7FB" font-family="Arial, sans-serif" font-size="30" font-weight="700">Sous-titres multilingues</text>
+  <text x="916" y="474" fill="#B7C5D6" font-family="Arial, sans-serif" font-size="24">Local overlay URL ready for stream integration</text>
+  <rect x="874" y="522" width="584" height="220" rx="22" fill="#101721" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="916" y="576" fill="#F3F7FB" font-family="Arial, sans-serif" font-size="24" font-weight="700">FOCUS PRODUIT</text>
+  <text x="916" y="626" fill="#B7C5D6" font-family="Arial, sans-serif" font-size="24">• Accessibilité multilingue en direct</text>
+  <text x="916" y="666" fill="#B7C5D6" font-family="Arial, sans-serif" font-size="24">• Workflow plus simple pour les streamers</text>
+  <text x="916" y="706" fill="#B7C5D6" font-family="Arial, sans-serif" font-size="24">• Architecture pensée pour la résilience</text>
+  <defs>
+    <linearGradient id="bg" x1="112" y1="96" x2="1486" y2="804" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102133"/>
+      <stop offset="0.52" stop-color="#15182A"/>
+      <stop offset="1" stop-color="#111B26"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,121 @@
+.content {
+  display: grid;
+  gap: 1.25rem;
+  color: var(--color-text);
+}
+
+.heading {
+  margin: 0;
+  font-family: "Autobus Bold";
+  line-height: 1.05;
+}
+
+.headingLevel2 {
+  font-size: 2rem;
+}
+
+.headingLevel3 {
+  font-size: 1.5rem;
+}
+
+.headingLevel4 {
+  font-size: 1.2rem;
+}
+
+.paragraph {
+  margin: 0;
+  color: var(--color-subtext);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.paragraph a,
+.list a {
+  color: var(--color-accent);
+}
+
+.list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--color-subtext);
+  line-height: 1.6;
+}
+
+.media {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.image,
+.video,
+.embed {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 1.5rem;
+  background: #d8dfe3;
+  object-fit: cover;
+  box-shadow: 0 18px 40px rgba(0, 19, 26, 0.08);
+}
+
+.image,
+.video {
+  min-height: 18rem;
+  aspect-ratio: 16 / 10;
+}
+
+.embed {
+  min-height: 22rem;
+  aspect-ratio: 16 / 9;
+}
+
+.caption {
+  margin: 0;
+  color: var(--color-subtext);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  opacity: 0.84;
+}
+
+.inlineStrong {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.inlineEmphasis {
+  font-style: italic;
+}
+
+.inlineAccent {
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.45rem;
+  background: rgba(0, 19, 26, 0.08);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.95em;
+}
+
+@media (max-width: 752px) {
+  .headingLevel2 {
+    font-size: 1.6rem;
+  }
+
+  .headingLevel3 {
+    font-size: 1.3rem;
+  }
+
+  .paragraph {
+    font-size: 0.95rem;
+  }
+
+  .image,
+  .video {
+    min-height: 12rem;
+  }
+
+  .embed {
+    min-height: 14rem;
+  }
+}

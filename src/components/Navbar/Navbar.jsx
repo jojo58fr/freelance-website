@@ -2,20 +2,49 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import styles from "./Navbar.module.scss";
+
+function SectionLink({ href, label, onClick }) {
+  const location = useLocation();
+  const isSectionLink = href.startsWith("#");
+
+  if (!isSectionLink || location.pathname === "/") {
+    return (
+      <a href={href} className={styles.link} onClick={onClick}>
+        {label}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={`/${href}`} className={styles.link} onClick={onClick}>
+      {label}
+    </Link>
+  );
+}
 
 /**
  * Navigation principale avec mode mobile et bascule de thème.
  */
 function Navbar({ isDarkMode, onThemeToggle }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
-  const navItems = [
-    { href: "#top", label: "Accueil" },
-    { href: "#services", label: "Services" },
-    { href: "#realisations", label: "Réalisations" },
-    { href: "#contact", label: "Contact" },
-  ];
+  const navItems =
+    location.pathname === "/portfolio"
+      ? [
+          { href: "/", label: "Accueil" },
+          { href: "#services", label: "Services" },
+          { href: "/portfolio", label: "Réalisations" },
+          { href: "#contact", label: "Contact" },
+        ]
+      : [
+          { href: "#top", label: "Accueil" },
+          { href: "#services", label: "Services" },
+          { href: "/portfolio", label: "Réalisations" },
+          { href: "#contact", label: "Contact" },
+        ];
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -45,13 +74,23 @@ function Navbar({ isDarkMode, onThemeToggle }) {
     };
   }, []);
 
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
   return (
     <nav className={styles.navbar}>
       <div className={styles.container}>
         <div className={`${styles.actions} ${isMenuOpen ? styles.actionsOpen : ""}`}>
-          <a href="#top" className={styles.brand}>
-            Joachim Miens
-          </a>
+          {location.pathname === "/" ? (
+            <a href="#top" className={styles.brand}>
+              Joachim Miens
+            </a>
+          ) : (
+            <Link to="/" className={styles.brand}>
+              Joachim Miens
+            </Link>
+          )}
 
           <button
             type="button"
@@ -69,13 +108,17 @@ function Navbar({ isDarkMode, onThemeToggle }) {
           <div className={styles.links} id="primary-navigation">
             {navItems.map((item) => (
               <div className={styles.linkWrapper} key={item.label}>
-                <a
-                  href={item.href}
-                  className={styles.link}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
+                {item.href.startsWith("/") ? (
+                  <Link to={item.href} className={styles.link} onClick={() => setIsMenuOpen(false)}>
+                    {item.label}
+                  </Link>
+                ) : (
+                  <SectionLink
+                    href={item.href}
+                    label={item.label}
+                    onClick={() => setIsMenuOpen(false)}
+                  />
+                )}
               </div>
             ))}
           </div>

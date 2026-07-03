@@ -1,0 +1,32 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#0C1117"/>
+  <rect x="52" y="52" width="1496" height="796" rx="34" fill="url(#bg)"/>
+  <rect x="92" y="102" width="700" height="696" rx="28" fill="#0F1722" fill-opacity="0.9" stroke="#3DE6B0" stroke-opacity="0.2"/>
+  <rect x="826" y="102" width="682" height="696" rx="28" fill="#101826" fill-opacity="0.84" stroke="#7EC8FF" stroke-opacity="0.16"/>
+  <text x="132" y="180" fill="#3DE6B0" font-family="Arial, sans-serif" font-size="28" font-weight="700">PRODUIT COMMERCIAL</text>
+  <text x="132" y="286" fill="#F7FBFF" font-family="Arial, sans-serif" font-size="84" font-weight="700">Translation</text>
+  <text x="132" y="372" fill="#7EC8FF" font-family="Arial, sans-serif" font-size="84" font-weight="700">Widget</text>
+  <text x="132" y="446" fill="#C0CCDA" font-family="Arial, sans-serif" font-size="30">Transcrire une voix et afficher jusqu'à deux traductions</text>
+  <text x="132" y="524" fill="#F7FBFF" font-family="Arial, sans-serif" font-size="32" font-weight="700">Positionnement</text>
+  <text x="132" y="576" fill="#E2EAF2" font-family="Arial, sans-serif" font-size="28">StreamElements • OpenAI • Overlay personnalisable</text>
+  <text x="132" y="664" fill="#C0CCDA" font-family="Arial, sans-serif" font-size="26">Plus de 10 langues supportées • pensé pour le live</text>
+  <rect x="870" y="154" width="594" height="154" rx="22" fill="#152132" stroke="#3DE6B0" stroke-opacity="0.2"/>
+  <text x="910" y="208" fill="#3DE6B0" font-family="Arial, sans-serif" font-size="24" font-weight="700">VOICE INPUT</text>
+  <text x="910" y="254" fill="#F7FBFF" font-family="Arial, sans-serif" font-size="30" font-weight="700">Bonjour à toutes et à tous</text>
+  <text x="910" y="288" fill="#C0CCDA" font-family="Arial, sans-serif" font-size="22">Transcription live affichée dans le widget</text>
+  <rect x="870" y="344" width="594" height="154" rx="22" fill="#101A28" stroke="#7EC8FF" stroke-opacity="0.2"/>
+  <text x="910" y="398" fill="#7EC8FF" font-family="Arial, sans-serif" font-size="24" font-weight="700">TRANSLATION OUTPUT A</text>
+  <text x="910" y="444" fill="#F7FBFF" font-family="Arial, sans-serif" font-size="30" font-weight="700">Hello everyone</text>
+  <text x="910" y="478" fill="#C0CCDA" font-family="Arial, sans-serif" font-size="22">Première langue de sortie</text>
+  <rect x="870" y="534" width="594" height="154" rx="22" fill="#0E1520" stroke="#F7FBFF" stroke-opacity="0.1"/>
+  <text x="910" y="588" fill="#F7FBFF" font-family="Arial, sans-serif" font-size="24" font-weight="700">TRANSLATION OUTPUT B</text>
+  <text x="910" y="634" fill="#7EC8FF" font-family="Arial, sans-serif" font-size="30" font-weight="700">Hola a todos</text>
+  <text x="910" y="668" fill="#C0CCDA" font-family="Arial, sans-serif" font-size="22">Seconde langue de sortie</text>
+  <defs>
+    <linearGradient id="bg" x1="108" y1="100" x2="1494" y2="812" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#112032"/>
+      <stop offset="0.5" stop-color="#171B2A"/>
+      <stop offset="1" stop-color="#111C25"/>
+    </linearGradient>
+  </defs>
+</svg>

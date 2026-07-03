@@ -2,7 +2,7 @@
 
 .section {
   position: relative;
-  padding: 3rem 8rem 10rem 18rem;
+  padding: 3rem 8rem 16rem 18rem;
 }
 
 .title {
@@ -22,8 +22,8 @@
 .grid {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
   margin-top: 3rem;
 }
@@ -31,6 +31,8 @@
 .card {
   position: relative;
   overflow: hidden;
+  flex: 1 1 calc((100% - 3rem) / 3);
+  max-width: calc((100% - 3rem) / 3);
   min-height: 18rem;
   aspect-ratio: 1 / 1;
   border-radius: 2rem;
@@ -50,6 +52,17 @@
 
     .cardOverlay {
       opacity: 1;
+    }
+
+    .cardAction {
+      background: rgba(255, 255, 255, 0.96);
+      color: #00131a;
+      box-shadow: 0 18px 34px rgba(0, 19, 26, 0.2);
+      transform: translateY(-2px);
+
+      .cardActionIcon {
+        transform: translateX(2px);
+      }
     }
   }
 }
@@ -71,15 +84,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.75rem;
-  padding: 1.5rem;
+  width: 100%;
+  border: 0;
+  padding: 1.5rem 1.5rem 1.35rem;
   background: rgba(255, 255, 255, 0.22);
   color: #00131a;
   text-align: center;
+  font: inherit;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   opacity: 0;
+  cursor: pointer;
   transition: opacity 0.35s ease-in;
 
   p {
@@ -101,7 +118,49 @@
   }
 }
 
-.tags {
+.cardAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding: 0.85rem 1.1rem 0.85rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(0, 19, 26, 0.74);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 24px rgba(0, 19, 26, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cardActionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.82rem;
+  line-height: 1;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.overlayTags {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -109,7 +168,7 @@
   max-width: 18rem;
 }
 
-.tag {
+.overlayTag {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -120,6 +179,43 @@
   color: #fff;
   font-size: 0.95rem;
   line-height: 1;
+}
+
+.modalTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.modalTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.4rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid rgba(0, 154, 205, 0.18);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(0, 154, 205, 0.14), rgba(0, 154, 205, 0.08)),
+    rgba(255, 255, 255, 0.72);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 10px 20px rgba(0, 19, 26, 0.05);
+
+  &::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 0.18rem rgba(0, 154, 205, 0.16);
+    flex-shrink: 0;
+  }
 }
 
 .cta {
@@ -170,6 +266,197 @@
     rotate(-14.813deg);
   transition: transform 180ms ease-out;
   will-change: transform;
+  pointer-events: none;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: rgba(0, 19, 26, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: modalBackdropFade 260ms ease-out;
+}
+
+.modalBackdropClosing {
+  animation: modalBackdropFadeOut 220ms ease-in forwards;
+}
+
+.modal {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  width: min(100%, 72rem);
+  height: min(88vh, 56rem);
+  max-height: min(88vh, 56rem);
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: var(--color-surface);
+  box-shadow: 0 28px 70px rgba(0, 19, 26, 0.24);
+  animation: modalEnter 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+}
+
+.modalClosing {
+  animation: modalExit 240ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.modalClose {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 19, 26, 0.7);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(0, 19, 26, 0.88);
+    transform: scale(1.04);
+  }
+}
+
+.modalCoverWrap {
+  min-height: 0;
+  height: 100%;
+  background: #d9e4ea;
+}
+
+.modalCover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modalBody {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-height: 0;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.modalCategory {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.modalTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-family: "Autobus Bold";
+  font-size: 3rem;
+  line-height: 0.95;
+}
+
+.modalExcerpt {
+  margin: 0;
+  color: var(--color-subtext);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.modalMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.modalMetaItem {
+  display: inline-grid;
+  gap: 0.35rem;
+  min-width: 8rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background: rgba(0, 19, 26, 0.05);
+  color: var(--color-text);
+}
+
+.modalMetaLabel {
+  color: var(--color-subtext);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.modalMetaValue {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+@keyframes modalBackdropFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.975);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalBackdropFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+}
+
+@media (min-width: 1280px) {
+  .modalBody {
+    padding: 2.5rem;
+  }
 }
 
 @include tablet {
@@ -182,12 +469,35 @@
   }
 
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2.5rem;
+  }
+
+  .card {
+    flex-basis: calc((100% - 1.5rem) / 2);
+    max-width: calc((100% - 1.5rem) / 2);
+    min-height: 15rem;
+    border-radius: 1.5rem;
   }
 
   .card:last-child {
-    grid-column: 1 / -1;
+    flex-basis: 100%;
+    max-width: 100%;
     aspect-ratio: 16 / 9;
+  }
+
+  .modal {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: min(90vh, 56rem);
+    max-height: 90vh;
+  }
+
+  .modalCoverWrap {
+    max-height: 18rem;
+  }
+
+  .modalTitle {
+    font-size: 2.4rem;
   }
 
   .cardOverlay {
@@ -196,7 +506,7 @@
     }
   }
 
-  .tag {
+  .modalTag {
     font-size: 0.9rem;
   }
 
@@ -219,23 +529,23 @@
   }
 
   .grid {
-    grid-template-columns: 1fr;
     gap: 1rem;
     margin-top: 2rem;
   }
 
   .card {
+    flex-basis: 100%;
+    max-width: 100%;
     min-height: 15rem;
     border-radius: 1.5rem;
   }
 
   .card:last-child {
-    grid-column: auto;
     aspect-ratio: 1 / 1;
   }
 
   .cardOverlay {
-    padding: 1rem;
+    padding: 1rem 1rem 0.95rem;
 
     h3 {
       font-size: 1.25rem;
@@ -246,16 +556,57 @@
     }
   }
 
-  .tag {
+  .overlayTag {
     min-height: 2.2rem;
     padding: 0.5rem 0.85rem;
     font-size: 0.85rem;
+  }
+
+  .modalTag {
+    min-height: 2.2rem;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.85rem;
+  }
+
+  .modalMetaItem {
+    min-width: 0;
+    padding: 0.75rem 0.9rem;
   }
 
   .cta {
     width: 100%;
     max-width: 18rem;
     margin-top: 1.5rem;
+  }
+
+  .cardAction {
+    min-height: 2.5rem;
+    gap: 0.55rem;
+    padding: 0.75rem 0.95rem 0.75rem 1rem;
+    font-size: 0.76rem;
+  }
+
+  .cardActionIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.74rem;
+  }
+
+  .modalBackdrop {
+    padding: 1rem;
+  }
+
+  .modalTitle {
+    font-size: 1.9rem;
+  }
+
+  .modalBody {
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .modalCoverWrap {
+    max-height: 13rem;
   }
 
   .rocket {
@@ -275,6 +626,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .modalBackdrop,
+  .modal,
+  .modalBackdropClosing,
+  .modalClosing {
+    animation: none;
+  }
+
   .rocket {
     transition: none;
     transform: rotate(-14.813deg);

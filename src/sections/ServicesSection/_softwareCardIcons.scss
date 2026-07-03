@@ -1,0 +1,561 @@
+.softwareVisuals {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.softwareVisuals img {
+  --icon-idle-rotate: 0deg;
+  --icon-drift-x1: 8px;
+  --icon-drift-y1: -6px;
+  --icon-drift-rot1: 2deg;
+  --icon-drift-x2: -5px;
+  --icon-drift-y2: 4px;
+  --icon-drift-rot2: -1.5deg;
+  --icon-origin: center center;
+  --icon-float-duration: 8600ms;
+  --icon-float-delay: 0ms;
+  transform: translate3d(0, 0, 0) rotate(var(--icon-idle-rotate));
+  transform-origin: var(--icon-origin);
+  animation-duration: var(--icon-float-duration);
+  animation-delay: var(--icon-float-delay);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes iconFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--icon-idle-rotate));
+  }
+
+  38% {
+    transform: translate3d(var(--icon-drift-x1), var(--icon-drift-y1), 0)
+      rotate(calc(var(--icon-idle-rotate) + var(--icon-drift-rot1)));
+  }
+
+  74% {
+    transform: translate3d(var(--icon-drift-x2), var(--icon-drift-y2), 0)
+      rotate(calc(var(--icon-idle-rotate) + var(--icon-drift-rot2)));
+  }
+}
+
+@keyframes iconFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--icon-idle-rotate));
+  }
+
+  28% {
+    transform: translate3d(var(--icon-drift-x2), var(--icon-drift-y1), 0)
+      rotate(calc(var(--icon-idle-rotate) + var(--icon-drift-rot2)));
+  }
+
+  63% {
+    transform: translate3d(var(--icon-drift-x1), var(--icon-drift-y2), 0)
+      rotate(calc(var(--icon-idle-rotate) + var(--icon-drift-rot1)));
+  }
+}
+
+@keyframes iconFloatC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--icon-idle-rotate));
+  }
+
+  22% {
+    transform: translate3d(var(--icon-drift-x1), var(--icon-drift-y2), 0)
+      rotate(calc(var(--icon-idle-rotate) + var(--icon-drift-rot1)));
+  }
+
+  57% {
+    transform: translate3d(var(--icon-drift-x2), var(--icon-drift-y1), 0)
+      rotate(calc(var(--icon-idle-rotate) + var(--icon-drift-rot2)));
+  }
+
+  82% {
+    transform: translate3d(calc(var(--icon-drift-x1) * 0.45), calc(var(--icon-drift-y1) * 0.45), 0)
+      rotate(calc(var(--icon-idle-rotate) + (var(--icon-drift-rot1) * 0.5)));
+  }
+}
+
+.qtImage {
+  --icon-idle-rotate: -4deg;
+  --icon-drift-x1: 8px;
+  --icon-drift-y1: -5px;
+  --icon-drift-rot1: 2deg;
+  --icon-drift-x2: -4px;
+  --icon-drift-y2: 6px;
+  --icon-drift-rot2: -1.5deg;
+  --icon-origin: 20% 78%;
+  --icon-float-duration: 7800ms;
+  --icon-float-delay: -1200ms;
+  animation-name: iconFloatA;
+  position: absolute;
+  left: -1rem;
+  bottom: 2rem;
+  width: 13vw;
+
+  @media (max-width: 1050px) {
+    left: 4vw;
+    bottom: 3.5vw;
+    width: 22vw;
+  }
+
+  @media (max-width: 752px) {
+    left: 9vw;
+    bottom: -2vw;
+    width: 35vmin;
+  }
+}
+
+.electronImage {
+  --icon-idle-rotate: 7deg;
+  --icon-drift-x1: -10px;
+  --icon-drift-y1: 4px;
+  --icon-drift-rot1: -2deg;
+  --icon-drift-x2: 6px;
+  --icon-drift-y2: -7px;
+  --icon-drift-rot2: 1.5deg;
+  --icon-origin: 72% 28%;
+  --icon-float-duration: 9000ms;
+  --icon-float-delay: -2800ms;
+  animation-name: iconFloatB;
+  position: absolute;
+  right: 0;
+  bottom: -2rem;
+  width: 12vw;
+
+  @media (max-width: 1050px) {
+    right: 1.25vw;
+    bottom: -5vw;
+    width: 24vw;
+  }
+
+  @media (max-width: 752px) {
+    right: 18vw;
+    bottom: -12vw;
+    width: 34vmin;
+  }
+}
+
+.figmaImage {
+  --icon-idle-rotate: 6deg;
+  --icon-drift-x1: 6px;
+  --icon-drift-y1: -10px;
+  --icon-drift-rot1: 2.5deg;
+  --icon-drift-x2: -5px;
+  --icon-drift-y2: 4px;
+  --icon-drift-rot2: -1.2deg;
+  --icon-origin: 52% 18%;
+  --icon-float-duration: 9800ms;
+  --icon-float-delay: -800ms;
+  animation-name: iconFloatC;
+  position: absolute;
+  right: 4rem;
+  bottom: -0.5rem;
+  width: 19vw;
+
+  z-index: 1;
+
+  @media (max-width: 1050px) {
+    right: 7.5rem;
+    bottom: -5rem;
+    width: 34vw;
+  }
+
+  @media (max-width: 752px) {
+    right: 43vmin;
+    bottom: -10vmin;
+    width: 44vmin;
+  }
+}
+
+.phoneImage {
+  --icon-idle-rotate: -14deg;
+  --icon-drift-x1: -7px;
+  --icon-drift-y1: 12px;
+  --icon-drift-rot1: 1.8deg;
+  --icon-drift-x2: 4px;
+  --icon-drift-y2: -6px;
+  --icon-drift-rot2: -1deg;
+  --icon-origin: 58% 12%;
+  --icon-float-duration: 10400ms;
+  --icon-float-delay: -3400ms;
+  animation-name: iconFloatA;
+  position: absolute;
+  right: -7.5rem;
+  bottom: -6rem;
+  width: 30vw;
+
+  z-index: 0;
+
+  @media (max-width: 1050px) {
+    right: -2.5rem;
+    bottom: -4.5rem;
+    width: 32vw;
+  }
+
+  @media (max-width: 752px) {
+    right: 7vmin;
+    bottom: -23vmin;
+    width: 62vmin;
+  }
+}
+
+.reactImage {
+  --icon-idle-rotate: -8deg;
+  --icon-drift-x1: 10px;
+  --icon-drift-y1: -3px;
+  --icon-drift-rot1: 3deg;
+  --icon-drift-x2: -6px;
+  --icon-drift-y2: 5px;
+  --icon-drift-rot2: -2deg;
+  --icon-origin: center center;
+  --icon-float-duration: 7400ms;
+  --icon-float-delay: -2200ms;
+  animation-name: iconFloatB;
+  position: absolute;
+  left: 12rem;
+  bottom: -3rem;
+  width: 16vw;
+  z-index: 0;
+
+  @media (max-width: 1050px) {
+    left: 25.5vw;
+    bottom: -5vw;
+    width: 26vw;
+  }
+
+  @media (max-width: 752px) {
+    left: 55vw;
+    bottom: -8vw;
+    width: 41vw;
+  }
+}
+
+.laravelImage {
+  --icon-idle-rotate: 4deg;
+  --icon-drift-x1: 4px;
+  --icon-drift-y1: 11px;
+  --icon-drift-rot1: 1.6deg;
+  --icon-drift-x2: -5px;
+  --icon-drift-y2: -4px;
+  --icon-drift-rot2: -1deg;
+  --icon-origin: 36% 68%;
+  --icon-float-duration: 9400ms;
+  --icon-float-delay: -1000ms;
+  animation-name: iconFloatC;
+  position: absolute;
+  left: -3rem;
+  bottom: -4rem;
+  width: 18vw;
+  z-index: 1;
+
+  @media (max-width: 1050px) {
+    left: 8vw;
+    bottom: -2vw;
+    width: 25vw;
+  }
+
+  @media (max-width: 752px) {
+    left: 12vw;
+    bottom: -6vw;
+    width: 52vw;
+  }
+}
+
+.wordpressImage {
+  --icon-idle-rotate: 10deg;
+  --icon-drift-x1: -9px;
+  --icon-drift-y1: -4px;
+  --icon-drift-rot1: -2.2deg;
+  --icon-drift-x2: 5px;
+  --icon-drift-y2: 6px;
+  --icon-drift-rot2: 1.3deg;
+  --icon-origin: center center;
+  --icon-float-duration: 8600ms;
+  --icon-float-delay: -3100ms;
+  animation-name: iconFloatA;
+  position: absolute;
+  right: 12vw;
+  bottom: 1.5rem;
+  width: 15.5vw;
+  z-index: 0;
+
+  @media (max-width: 1050px) {
+    right: 30vw;
+    bottom: -0.5vw;
+    width: 24.5vw;
+  }
+
+  @media (max-width: 752px) {
+    right: 66vw;
+    bottom: -12vw;
+    width: 36.5vw;
+  }
+}
+
+.davinciImage {
+  --icon-idle-rotate: -6deg;
+  --icon-drift-x1: 9px;
+  --icon-drift-y1: 8px;
+  --icon-drift-rot1: 2deg;
+  --icon-drift-x2: -7px;
+  --icon-drift-y2: -5px;
+  --icon-drift-rot2: -1.4deg;
+  --icon-origin: 38% 62%;
+  --icon-float-duration: 9600ms;
+  --icon-float-delay: -1700ms;
+  animation-name: iconFloatC;
+  position: absolute;
+  left: 7vw;
+  bottom: -4vw;
+  width: 25vw;
+  z-index: 1;
+
+  @media (max-width: 1050px) {
+    left: 17vw;
+    bottom: -8vw;
+    width: 32vw;
+  }
+
+  @media (max-width: 752px) {
+    left: 35vw;
+    bottom: -16vw;
+    width: 50vw;
+  }
+}
+
+.adobeImage {
+  --icon-idle-rotate: 8deg;
+  --icon-drift-x1: -6px;
+  --icon-drift-y1: -8px;
+  --icon-drift-rot1: -2deg;
+  --icon-drift-x2: 5px;
+  --icon-drift-y2: 5px;
+  --icon-drift-rot2: 1.6deg;
+  --icon-origin: 60% 40%;
+  --icon-float-duration: 8200ms;
+  --icon-float-delay: -2600ms;
+  animation-name: iconFloatB;
+  position: absolute;
+  right: 10vw;
+  bottom: -2vw;
+  width: 17vw;
+  z-index: 0;
+
+  @media (max-width: 1050px) {
+    right: 22vw;
+    bottom: -3vw;
+    width: 23vw;
+  }
+
+  @media (max-width: 752px) {
+    right: 50vw;
+    bottom: -7vw;
+    width: 36vw;
+  }
+}
+
+.discordImage {
+  --icon-idle-rotate: -5deg;
+  --icon-drift-x1: 5px;
+  --icon-drift-y1: 8px;
+  --icon-drift-rot1: 1.8deg;
+  --icon-drift-x2: -4px;
+  --icon-drift-y2: -4px;
+  --icon-drift-rot2: -1.1deg;
+  --icon-origin: 50% 78%;
+  --icon-float-duration: 7600ms;
+  --icon-float-delay: -900ms;
+  animation-name: iconFloatA;
+  position: absolute;
+  left: 1.5vw;
+  bottom: 0vw;
+  width: 12vw;
+  z-index: 1;
+
+  @media (max-width: 1050px) {
+    left: 12.5vw;
+    bottom: -2vw;
+    width: 19vw;
+  }
+
+  @media (max-width: 752px) {
+    left: 24.5vw;
+    bottom: -5vw;
+    width: 31vw;
+  }
+}
+
+.streamElementsImage {
+  --icon-idle-rotate: 12deg;
+  --icon-drift-x1: -12px;
+  --icon-drift-y1: 5px;
+  --icon-drift-rot1: -2.5deg;
+  --icon-drift-x2: 8px;
+  --icon-drift-y2: -9px;
+  --icon-drift-rot2: 1.8deg;
+  --icon-origin: 62% 72%;
+  --icon-float-duration: 11200ms;
+  --icon-float-delay: -4200ms;
+  animation-name: iconFloatC;
+  position: absolute;
+  right: -15vw;
+  bottom: -7vw;
+  width: 38vw;
+  max-width: none;
+  z-index: 0;
+
+  @media (max-width: 1050px) {
+    right: -14vw;
+    bottom: -10vw;
+    width: 42vw;
+  }
+
+  @media (max-width: 752px) {
+    right: -18vw;
+    bottom: -19vw;
+    width: 75vw;
+  }
+}
+
+.streamerbotImage {
+  --icon-idle-rotate: -9deg;
+  --icon-drift-x1: 3px;
+  --icon-drift-y1: -11px;
+  --icon-drift-rot1: -1.8deg;
+  --icon-drift-x2: -4px;
+  --icon-drift-y2: 6px;
+  --icon-drift-rot2: 1.1deg;
+  --icon-origin: 44% 34%;
+  --icon-float-duration: 8800ms;
+  --icon-float-delay: -1500ms;
+  animation-name: iconFloatB;
+  position: absolute;
+  left: -3.5vw;
+  bottom: 5.5vw;
+  width: 11vw;
+  z-index: 0;
+
+  @media (max-width: 1050px) {
+    left: -5vw;
+    bottom: -3vw;
+    width: 20vw;
+  }
+
+  @media (max-width: 752px) {
+    left: -5vw;
+    bottom: -7vw;
+    width: 31vw;
+  }
+}
+
+.unityImage {
+  --icon-idle-rotate: 5deg;
+  --icon-drift-x1: 8px;
+  --icon-drift-y1: -6px;
+  --icon-drift-rot1: 1.7deg;
+  --icon-drift-x2: -7px;
+  --icon-drift-y2: 4px;
+  --icon-drift-rot2: -1.2deg;
+  --icon-origin: 22% 58%;
+  --icon-float-duration: 8300ms;
+  --icon-float-delay: -2400ms;
+  animation-name: iconFloatA;
+  position: absolute;
+  left: 3.75vw;
+  bottom: 138px;
+  width: 15vw;
+  z-index: 0;
+
+  @media (max-width: 1050px) {
+    left: 16vw;
+    bottom: 8vw;
+    width: 26vw;
+  }
+
+  @media (max-width: 752px) {
+    left: 26vw;
+    bottom: -1vw;
+    width: 38vw;
+  }
+}
+
+.unrealImage {
+  --icon-idle-rotate: -7deg;
+  --icon-drift-x1: -5px;
+  --icon-drift-y1: 13px;
+  --icon-drift-rot1: 2deg;
+  --icon-drift-x2: 6px;
+  --icon-drift-y2: -7px;
+  --icon-drift-rot2: -1.7deg;
+  --icon-origin: 68% 24%;
+  --icon-float-duration: 10200ms;
+  --icon-float-delay: -3600ms;
+  animation-name: iconFloatC;
+  position: absolute;
+  right: -6vw;
+  bottom: -2vw;
+  width: 22vw;
+  z-index: 1;
+
+  @media (max-width: 1050px) {
+    right: -7vw;
+    bottom: -1vw;
+    width: 25vw;
+  }
+
+  @media (max-width: 752px) {
+    right: -11vw;
+    bottom: -5vw;
+    width: 50vw;
+  }
+}
+
+.godotImage {
+  --icon-idle-rotate: 9deg;
+  --icon-drift-x1: 12px;
+  --icon-drift-y1: 3px;
+  --icon-drift-rot1: 2.8deg;
+  --icon-drift-x2: -8px;
+  --icon-drift-y2: -5px;
+  --icon-drift-rot2: -2deg;
+  --icon-origin: 54% 82%;
+  --icon-float-duration: 9200ms;
+  --icon-float-delay: -2000ms;
+  animation-name: iconFloatB;
+  position: absolute;
+  right: 9vw;
+  bottom: -4vw;
+  width: 15vw;
+  z-index: 1;
+
+  @media (max-width: 1050px) {
+    right: 27vw;
+    bottom: -5vw;
+    width: 22vw;
+  }
+
+  @media (max-width: 752px) {
+    right: 71vw;
+    bottom: -7vw;
+    width: 32vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .softwareVisuals img {
+    animation: none;
+    transform: translate3d(0, 0, 0) rotate(var(--icon-idle-rotate));
+  }
+}

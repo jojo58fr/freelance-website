@@ -1,4 +1,6 @@
+/* eslint-disable react/prop-types */
 import { useEffect, useRef, useState } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Header from "./components/Header/Header";
 import ScrollToTopButton from "./components/ScrollToTopButton/ScrollToTopButton";
@@ -7,17 +9,113 @@ import ContactSection from "./sections/ContactSection/ContactSection";
 import IntroSection from "./sections/IntroSection/IntroSection";
 import PortfolioSection from "./sections/PortfolioSection/PortfolioSection";
 import ServicesSection from "./sections/ServicesSection/ServicesSection";
-import { brandLogos, featuredProjects } from "./data/siteContent";
+import PortfolioPage from "./pages/PortfolioPage/PortfolioPage";
+import { brandLogos } from "./data/siteContent";
+import { allProjects, featuredProjects } from "./data/projectContent";
 import { recruiterProfile, siteMetadata } from "./data/profileData";
 import styles from "./App.module.scss";
 
+function ScrollManager() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return undefined;
+    }
+
+    if (!location.hash) {
+      window.scrollTo({
+        top: 0,
+        behavior: "auto",
+      });
+      return undefined;
+    }
+
+    const targetId = decodeURIComponent(location.hash.slice(1));
+
+    const scrollToTarget = () => {
+      if (targetId === "top") {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+        return;
+      }
+
+      const targetElement = document.getElementById(targetId);
+
+      if (targetElement) {
+        targetElement.scrollIntoView({
+          block: "start",
+          behavior: "smooth",
+        });
+      }
+    };
+
+    const frameId = window.requestAnimationFrame(scrollToTarget);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+    };
+  }, [location.hash, location.pathname]);
+
+  return null;
+}
+
+function HomePage({ contactEmail, isEmailCopied, onCopyEmail }) {
+  return (
+    <>
+      <Header />
+      <main id="main-content" className={styles.main}>
+        <IntroSection />
+        <section className="sr-only" aria-labelledby="ats-signals-title">
+          <h2 id="ats-signals-title">{recruiterProfile.title}</h2>
+          <p>{recruiterProfile.summary}</p>
+
+          <h3>Intitulés de poste</h3>
+          <ul>
+            {recruiterProfile.atsJobTitles.map((title) => (
+              <li key={title}>{title}</li>
+            ))}
+          </ul>
+
+          <h3>Compétences clés</h3>
+          <ul>
+            {recruiterProfile.coreSkills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+
+          <h3>Modes de collaboration</h3>
+          <ul>
+            {recruiterProfile.collaborationModes.map((mode) => (
+              <li key={mode}>{mode}</li>
+            ))}
+          </ul>
+
+          <p>Mots-clés: {recruiterProfile.targetKeywords.join(", ")}</p>
+        </section>
+        <BrandsSection brands={brandLogos} />
+        <ServicesSection />
+        <PortfolioSection featuredProjects={featuredProjects} />
+        <ContactSection
+          contactEmail={contactEmail}
+          isEmailCopied={isEmailCopied}
+          onCopyEmail={onCopyEmail}
+        />
+      </main>
+    </>
+  );
+}
+
 /**
- * Compose la landing page et centralise les comportements transverses:
- * theme, animations d'apparition, parallax et actions globales.
+ * Compose l'application et centralise les comportements transverses:
+ * thème, animations d'apparition, parallax et actions globales.
  */
 function App() {
   const contactEmail = siteMetadata.email;
   const appRef = useRef(null);
+  const location = useLocation();
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window === "undefined") {
       return false;
@@ -77,6 +175,8 @@ function App() {
       return undefined;
     }
 
+    animatedTitles.forEach((title) => title.removeAttribute("data-visible"));
+
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     if (reducedMotionQuery.matches) {
@@ -107,7 +207,7 @@ function App() {
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (typeof window === "undefined" || !appRef.current) {
@@ -195,6 +295,7 @@ function App() {
 
   return (
     <div className={styles.app} ref={appRef} id="top">
+      <ScrollManager />
       <a href="#main-content" className={styles.skipLink}>
         Aller au contenu principal
       </a>
@@ -202,45 +303,27 @@ function App() {
         isDarkMode={isDarkMode}
         onThemeToggle={() => setIsDarkMode((currentTheme) => !currentTheme)}
       />
-      <Header />
-      <main id="main-content" className={styles.main}>
-        <IntroSection />
-        <section className="sr-only" aria-labelledby="ats-signals-title">
-          <h2 id="ats-signals-title">{recruiterProfile.title}</h2>
-          <p>{recruiterProfile.summary}</p>
-
-          <h3>Intitulés de poste</h3>
-          <ul>
-            {recruiterProfile.atsJobTitles.map((title) => (
-              <li key={title}>{title}</li>
-            ))}
-          </ul>
-
-          <h3>Compétences clés</h3>
-          <ul>
-            {recruiterProfile.coreSkills.map((skill) => (
-              <li key={skill}>{skill}</li>
-            ))}
-          </ul>
-
-          <h3>Modes de collaboration</h3>
-          <ul>
-            {recruiterProfile.collaborationModes.map((mode) => (
-              <li key={mode}>{mode}</li>
-            ))}
-          </ul>
-
-          <p>Mots-clés: {recruiterProfile.targetKeywords.join(", ")}</p>
-        </section>
-        <BrandsSection brands={brandLogos} />
-        <ServicesSection />
-        <PortfolioSection featuredProjects={featuredProjects} />
-        <ContactSection
-          contactEmail={contactEmail}
-          isEmailCopied={isEmailCopied}
-          onCopyEmail={copyEmailToClipboard}
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <HomePage
+              contactEmail={contactEmail}
+              isEmailCopied={isEmailCopied}
+              onCopyEmail={copyEmailToClipboard}
+            />
+          }
         />
-      </main>
+        <Route
+          path="/portfolio"
+          element={
+            <main id="main-content" className={styles.main}>
+              <PortfolioPage projects={allProjects} />
+            </main>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
       <ScrollToTopButton isVisible={isScrollTopVisible} onClick={scrollToTop} />
     </div>
   );

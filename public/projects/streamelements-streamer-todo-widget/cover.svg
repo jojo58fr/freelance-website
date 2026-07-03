@@ -1,0 +1,35 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#0D1117"/>
+  <rect x="54" y="54" width="1492" height="792" rx="34" fill="url(#bg)"/>
+  <rect x="96" y="106" width="694" height="688" rx="28" fill="#101722" fill-opacity="0.9" stroke="#7BE0A3" stroke-opacity="0.18"/>
+  <rect x="826" y="106" width="678" height="688" rx="28" fill="#101925" fill-opacity="0.84" stroke="#9CC8FF" stroke-opacity="0.14"/>
+  <text x="136" y="184" fill="#7BE0A3" font-family="Arial, sans-serif" font-size="28" font-weight="700">PRODUIT COMMERCIAL</text>
+  <text x="136" y="286" fill="#F6FAFF" font-family="Arial, sans-serif" font-size="82" font-weight="700">Streamer</text>
+  <text x="136" y="370" fill="#9CC8FF" font-family="Arial, sans-serif" font-size="82" font-weight="700">Todo Widget</text>
+  <text x="136" y="444" fill="#C2CCDA" font-family="Arial, sans-serif" font-size="30">Widget simple pour streams de coworking, focus et projets</text>
+  <text x="136" y="526" fill="#F6FAFF" font-family="Arial, sans-serif" font-size="32" font-weight="700">Positionnement</text>
+  <text x="136" y="580" fill="#E3EAF2" font-family="Arial, sans-serif" font-size="28">StreamElements • Overlay personnalisable • FR / EN</text>
+  <text x="136" y="670" fill="#C2CCDA" font-family="Arial, sans-serif" font-size="26">Productivité live • suivi de tâches • présentation claire à l'écran</text>
+  <rect x="874" y="162" width="582" height="510" rx="24" fill="#0F1720" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="914" y="216" fill="#7BE0A3" font-family="Arial, sans-serif" font-size="24" font-weight="700">TODAY'S TASKS</text>
+  <circle cx="930" cy="278" r="11" fill="#7BE0A3"/>
+  <text x="958" y="286" fill="#F6FAFF" font-family="Arial, sans-serif" font-size="28">Préparer la scène de stream</text>
+  <circle cx="930" cy="350" r="11" fill="#7BE0A3"/>
+  <text x="958" y="358" fill="#F6FAFF" font-family="Arial, sans-serif" font-size="28">Avancer sur le projet client</text>
+  <circle cx="930" cy="422" r="11" fill="#9CC8FF"/>
+  <text x="958" y="430" fill="#F6FAFF" font-family="Arial, sans-serif" font-size="28">Session coworking en direct</text>
+  <circle cx="930" cy="494" r="11" fill="#9CC8FF"/>
+  <text x="958" y="502" fill="#F6FAFF" font-family="Arial, sans-serif" font-size="28">Points restants à traiter</text>
+  <text x="914" y="592" fill="#C2CCDA" font-family="Arial, sans-serif" font-size="24">Customisable layout for productivity and project streams</text>
+  <rect x="874" y="700" width="274" height="56" rx="18" fill="#182532"/>
+  <text x="914" y="736" fill="#F6FAFF" font-family="Arial, sans-serif" font-size="24" font-weight="700">FRANÇAIS</text>
+  <rect x="1182" y="700" width="274" height="56" rx="18" fill="#182532"/>
+  <text x="1224" y="736" fill="#F6FAFF" font-family="Arial, sans-serif" font-size="24" font-weight="700">ENGLISH</text>
+  <defs>
+    <linearGradient id="bg" x1="108" y1="96" x2="1490" y2="812" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#122131"/>
+      <stop offset="0.48" stop-color="#181C2A"/>
+      <stop offset="1" stop-color="#101B24"/>
+    </linearGradient>
+  </defs>
+</svg>
